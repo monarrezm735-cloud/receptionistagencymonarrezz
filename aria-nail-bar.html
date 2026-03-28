@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Receptionist Demo — Aria Nail Bar</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&display=swap');
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'DM Sans',sans-serif;background:#f7f7f5;color:#1a1a1a;min-height:100vh;}
+  .topbar{background:#0a1510;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;}
+  .back{color:#5DCAA5;font-size:13px;text-decoration:none;} .back:hover{text-decoration:underline;}
+  .topnum{color:#5DCAA5;font-size:13px;text-decoration:none;}
+  .hero{background:#6b2060;padding:44px 24px 36px;text-align:center;}
+  .live-badge{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,0.15);color:#fff;font-size:12px;font-weight:500;padding:5px 16px;border-radius:20px;margin-bottom:16px;}
+  .pulse{width:7px;height:7px;border-radius:50%;background:#fff;animation:pulse 1.5s infinite;flex-shrink:0;}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:0.3}}
+  @keyframes blink{0%,80%,100%{opacity:0.25}40%{opacity:1}}
+  .hero h1{font-size:clamp(22px,4vw,36px);font-weight:600;color:#fff;line-height:1.2;margin-bottom:8px;}
+  .hero p{font-size:14px;color:#f5c8ec;max-width:420px;margin:0 auto;line-height:1.6;}
+  .wrap{max-width:500px;margin:0 auto;padding:24px 16px 56px;}
+  .restart{background:none;border:none;font-size:12px;color:#bbb;cursor:pointer;text-decoration:underline;font-family:inherit;display:block;text-align:right;margin-bottom:8px;}
+  .phone{background:#fff;border-radius:20px;border:1px solid #e4e4e0;overflow:hidden;}
+  .ph-header{padding:14px 18px;border-bottom:1px solid #f0f0ec;display:flex;align-items:center;gap:11px;}
+  .av{width:38px;height:38px;border-radius:50%;background:#6b2060;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;}
+  .ph-info{flex:1;} .ph-name{font-size:14px;font-weight:600;color:#1a1a1a;} .ph-addr{font-size:11px;color:#999;}
+  .live-wrap{display:flex;align-items:center;gap:5px;font-size:11px;color:#1D9E75;font-weight:500;}
+  .ldot{width:6px;height:6px;border-radius:50%;background:#1D9E75;animation:pulse 1.5s infinite;}
+  .chat{padding:14px;min-height:280px;max-height:360px;overflow-y:auto;display:flex;flex-direction:column;gap:9px;background:#fafaf8;}
+  .bubble{max-width:85%;padding:10px 13px;font-size:13px;line-height:1.6;border-radius:16px;}
+  .bubble.ai{background:#fff;border:1px solid #ececea;color:#1a1a1a;align-self:flex-start;border-bottom-left-radius:4px;}
+  .bubble.user{background:#6b2060;color:#fff;align-self:flex-end;border-bottom-right-radius:4px;}
+  .bubble.typing{background:#fff;border:1px solid #ececea;align-self:flex-start;border-bottom-left-radius:4px;display:flex;gap:4px;align-items:center;padding:13px 15px;}
+  .dot{width:6px;height:6px;border-radius:50%;background:#ccc;animation:blink 1.2s infinite;}
+  .dot:nth-child(2){animation-delay:0.2s;} .dot:nth-child(3){animation-delay:0.4s;}
+  .input-row{padding:11px 14px;border-top:1px solid #f0f0ec;display:flex;gap:8px;background:#fff;}
+  .input-row input{flex:1;padding:10px 14px;border:1px solid #e0e0dc;border-radius:20px;background:#fafaf8;font-size:13px;font-family:inherit;outline:none;color:#1a1a1a;}
+  .input-row input:focus{border-color:#6b2060;}
+  .sbtn{width:38px;height:38px;border-radius:50%;background:#6b2060;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .sbtn svg{width:15px;height:15px;fill:#fff;}
+  .leads{background:#fff;border-radius:14px;border:1px solid #e4e4e0;padding:14px 18px;margin-top:12px;display:none;}
+  .leads-lbl{font-size:11px;font-weight:600;color:#aaa;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:9px;}
+  .lrow{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #f4f4f2;font-size:13px;}
+  .lrow:last-child{border:none;} .lkey{color:#999;} .lval{font-weight:500;color:#1a1a1a;}
+  .cta{background:#0a1510;border-radius:16px;padding:20px;margin-top:12px;text-align:center;}
+  .cta p{font-size:13px;color:#7aaa96;margin-bottom:14px;line-height:1.55;} .cta p strong{color:#fff;}
+  .ctabtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
+  .cbtn{padding:10px 20px;border-radius:20px;font-size:13px;font-weight:500;text-decoration:none;font-family:inherit;border:none;cursor:pointer;}
+  .cbtn.p{background:#1D9E75;color:#fff;} .cbtn.s{background:transparent;border:1px solid #2a5a45;color:#5DCAA5;}
+  .footer{text-align:center;padding:24px;font-size:12px;color:#bbb;}
+  .footer a{color:#1D9E75;text-decoration:none;}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <a class="back" href="index.html">← All salons</a>
+  <a class="topnum" href="tel:6234994690">(623) 499-4690</a>
+</div>
+<div class="hero">
+  <div class="live-badge"><div class="pulse"></div> AI Receptionist — Live Demo</div>
+  <h1>Aria Nail Bar</h1>
+  <p>Your sanctuary on the Camelback Corridor — where you're treated like royalty.</p>
+</div>
+<div class="wrap">
+  <button class="restart" onclick="resetChat()">↺ Start over</button>
+  <div class="phone">
+    <div class="ph-header">
+      <div class="av">💅</div>
+      <div class="ph-info">
+        <div class="ph-name">Aria Nail Bar</div>
+        <div class="ph-addr">100 E Camelback Rd Suite 116 · Phoenix, AZ 85012</div>
+      </div>
+      <div class="live-wrap"><div class="ldot"></div> Live</div>
+    </div>
+    <div class="chat" id="chat"></div>
+    <div class="input-row">
+      <input type="text" id="inp" placeholder="Reply as the caller..." onkeydown="if(event.key==='Enter')send()" />
+      <button class="sbtn" onclick="send()"><svg viewBox="0 0 24 24"><path d="M2 21l21-9L2 3v7l15 2-15 2z"/></svg></button>
+    </div>
+  </div>
+  <div class="leads" id="leads">
+    <div class="leads-lbl">Lead captured</div>
+    <div id="leads-body"></div>
+  </div>
+  <div class="cta">
+    <p>Want this AI receptionist answering calls for <strong>Aria Nail Bar</strong>?<br>Takes less than a day to set up.</p>
+    <div class="ctabtns">
+      <a class="cbtn p" href="tel:6234994690">Call Monarrez</a>
+      <a class="cbtn s" href="mailto:monarrezm735@gmail.com">Send an email</a>
+    </div>
+  </div>
+</div>
+<div class="footer">Demo by Monarrez &nbsp;·&nbsp; Phoenix Digital Marketing &nbsp;·&nbsp; <a href="tel:6234994690">(623) 499-4690</a> &nbsp;·&nbsp; <a href="index.html">← All salons</a></div>
+<script>
+
+const SALON = "Aria Nail Bar";
+const ADDR = "100 E Camelback Rd Suite 116 · Phoenix, AZ 85012";
+const KEY = "AIzaSyChPw4xU_YOoUNT4kMj9DSFwoz1VInU3F0";
+
+const SYSTEM = `You are a warm friendly AI receptionist for ${SALON}, a nail salon at ${ADDR} in Phoenix AZ. Greet callers warmly and naturally collect their name, email, and phone number so the team can follow up. Keep replies to 1-3 sentences — this is a phone call. Sound natural never robotic. If asked about services or pricing say the team will follow up and use that to collect their info. Once you have all three confirm and wrap up warmly. After EVERY message append on a new line: CAPTURED:{"name":"val or null","email":"val or null","phone":"val or null"}`;
+
+let hist = [];
+let cap = {name:null, email:null, phone:null};
+let busy = false;
+
+function resetChat() {
+  hist = [];
+  cap = {name:null, email:null, phone:null};
+  document.getElementById('chat').innerHTML = '';
+  document.getElementById('leads').style.display = 'none';
+  document.getElementById('leads-body').innerHTML = '';
+  start();
+}
+
+function bub(type, text) {
+  const c = document.getElementById('chat');
+  const b = document.createElement('div');
+  b.className = 'bubble ' + type;
+  b.textContent = text;
+  c.appendChild(b);
+  c.scrollTop = c.scrollHeight;
+}
+
+function showTyping() {
+  const c = document.getElementById('chat');
+  const b = document.createElement('div');
+  b.className = 'bubble typing';
+  b.id = 'typ';
+  b.innerHTML = '<div class="dot"></div><div class="dot"></div><div class="dot"></div>';
+  c.appendChild(b);
+  c.scrollTop = c.scrollHeight;
+}
+
+function hideTyping() {
+  const t = document.getElementById('typ');
+  if (t) t.remove();
+}
+
+function updateLeads() {
+  if (!cap.name && !cap.email && !cap.phone) return;
+  document.getElementById('leads').style.display = 'block';
+  document.getElementById('leads-body').innerHTML =
+    '<div class="lrow"><span class="lkey">Name</span><span class="lval">' + (cap.name || '—') + '</span></div>' +
+    '<div class="lrow"><span class="lkey">Email</span><span class="lval">' + (cap.email || '—') + '</span></div>' +
+    '<div class="lrow"><span class="lkey">Phone</span><span class="lval">' + (cap.phone || '—') + '</span></div>';
+}
+
+async function callAI(userMsg) {
+  // Build contents array fresh each time — never reuse broken history
+  const contents = [];
+  
+  // Add all history
+  for (const m of hist) {
+    contents.push(m);
+  }
+  
+  // Add new user message
+  if (userMsg) {
+    const newMsg = {role:'user', parts:[{text: userMsg}]};
+    hist.push(newMsg);
+    contents.push(newMsg);
+  }
+  
+  // If nothing yet, send opener
+  if (contents.length === 0) {
+    contents.push({role:'user', parts:[{text:'The phone is ringing at ' + SALON + '. Answer it and greet the caller warmly.'}]});
+  }
+
+  try {
+    const res = await fetch(
+      'https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=' + KEY,
+      {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({
+          system_instruction: {parts: [{text: SYSTEM}]},
+          contents: contents,
+          generationConfig: {maxOutputTokens: 300, temperature: 0.85}
+        })
+      }
+    );
+
+    if (!res.ok) {
+      const err = await res.text();
+      console.error('Gemini error:', err);
+      return 'Sorry, having a little technical difficulty — please try again!';
+    }
+
+    const data = await res.json();
+    const full = data.candidates?.[0]?.content?.parts?.[0]?.text;
+    
+    if (!full) {
+      console.error('No text in response:', JSON.stringify(data));
+      return 'Hi, thanks for calling ' + SALON + '! How can I help you today?';
+    }
+
+    // Extract captured data
+    const match = full.match(/CAPTURED:\s*({[^}]+})/);
+    let display = full.replace(/CAPTURED:\s*{[^}]+}/, '').trim();
+    
+    if (match) {
+      try {
+        const j = JSON.parse(match[1]);
+        if (j.name && j.name !== 'null') cap.name = j.name;
+        if (j.email && j.email !== 'null') cap.email = j.email;
+        if (j.phone && j.phone !== 'null') cap.phone = j.phone;
+        updateLeads();
+      } catch(e) { console.error('JSON parse error:', e); }
+    }
+
+    // Save assistant reply to history
+    hist.push({role:'model', parts:[{text: full}]});
+    return display;
+
+  } catch(e) {
+    console.error('Fetch error:', e);
+    return 'Hi, thanks for calling ' + SALON + '! How can I help you today?';
+  }
+}
+
+async function start() {
+  busy = true;
+  showTyping();
+  const g = await callAI(null);
+  hideTyping();
+  bub('ai', g);
+  busy = false;
+}
+
+async function send() {
+  if (busy) return;
+  const inp = document.getElementById('inp');
+  const v = inp.value.trim();
+  if (!v) return;
+  inp.value = '';
+  bub('user', v);
+  busy = true;
+  showTyping();
+  const r = await callAI(v);
+  hideTyping();
+  bub('ai', r);
+  busy = false;
+}
+
+resetChat();
+
+</script>
+</body>
+</html>

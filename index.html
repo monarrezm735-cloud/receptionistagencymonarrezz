@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Receptionist Demo — Phoenix Salons | Monarrez</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&display=swap');
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'DM Sans',sans-serif;background:#f7f7f5;color:#1a1a1a;min-height:100vh;}
+  .hero{background:#0a1510;padding:64px 24px 52px;text-align:center;}
+  .badge{display:inline-flex;align-items:center;gap:7px;background:rgba(29,158,117,0.18);color:#5DCAA5;font-size:12px;font-weight:500;padding:5px 16px;border-radius:20px;margin-bottom:22px;border:1px solid rgba(29,158,117,0.3);}
+  .pulse{width:7px;height:7px;border-radius:50%;background:#1D9E75;animation:pulse 1.5s infinite;flex-shrink:0;}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:0.3}}
+  .hero h1{font-size:clamp(30px,5vw,50px);font-weight:600;color:#fff;line-height:1.15;margin-bottom:16px;letter-spacing:-0.5px;}
+  .hero h1 em{color:#5DCAA5;font-style:normal;}
+  .hero p{font-size:16px;color:#7aaa96;max-width:480px;margin:0 auto 28px;line-height:1.65;}
+  .contact{font-size:13px;color:#4a7a65;}
+  .contact a{color:#5DCAA5;text-decoration:none;}
+  .contact a:hover{text-decoration:underline;}
+  .section{max-width:860px;margin:0 auto;padding:48px 20px 64px;}
+  .label{font-size:11px;font-weight:600;color:#aaa;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:18px;}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;}
+  .card{background:#fff;border:1px solid #e8e8e4;border-radius:14px;padding:20px;text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:6px;transition:all 0.15s;}
+  .card:hover{border-color:#1D9E75;transform:translateY(-1px);}
+  .num{font-size:11px;font-weight:600;color:#1D9E75;letter-spacing:0.04em;}
+  .name{font-size:15px;font-weight:600;color:#1a1a1a;line-height:1.3;}
+  .addr{font-size:12px;color:#999;line-height:1.5;}
+  .cta{margin-top:8px;font-size:12px;font-weight:500;color:#1D9E75;}
+  .footer{text-align:center;padding:28px 24px;font-size:12px;color:#bbb;border-top:1px solid #ececea;background:#fff;}
+  .footer a{color:#1D9E75;text-decoration:none;}
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="badge"><div class="pulse"></div> Live AI Demo</div>
+  <h1>Never miss a call.<br><em>Never lose a client.</em></h1>
+  <p>See your salon's AI receptionist in action — it greets callers, answers questions, and captures every lead automatically.</p>
+  <div class="contact">Questions? <a href="tel:6234994690">(623) 499-4690</a> &nbsp;·&nbsp; <a href="mailto:monarrezm735@gmail.com">monarrezm735@gmail.com</a></div>
+</div>
+<div class="section">
+  <div class="label">Select your salon to try the live demo</div>
+  <div class="grid">
+    <a class="card" href="element-nail-bar.html"><div class="num">01</div><div class="name">Element Nail Bar</div><div class="addr">6022 N 16th St · Phoenix, AZ 85016</div><div class="cta">Try demo →</div></a>
+    <a class="card" href="best-nails-spa.html"><div class="num">02</div><div class="name">Best Nails & Spa</div><div class="addr">4219 W Thunderbird Rd · Phoenix, AZ 85053</div><div class="cta">Try demo →</div></a>
+    <a class="card" href="aria-nail-bar.html"><div class="num">03</div><div class="name">Aria Nail Bar</div><div class="addr">100 E Camelback Rd · Phoenix, AZ 85012</div><div class="cta">Try demo →</div></a>
+    <a class="card" href="nail-snob-phx.html"><div class="num">04</div><div class="name">Nail Snob PHX</div><div class="addr">Downtown Phoenix, AZ</div><div class="cta">Try demo →</div></a>
+    <a class="card" href="tats-nails.html"><div class="num">05</div><div class="name">Tat's Nails</div><div class="addr">N Central Ave · Phoenix, AZ</div><div class="cta">Try demo →</div></a>
+    <a class="card" href="m3v-nail-bar.html"><div class="num">06</div><div class="name">M3V The Nail Bar</div><div class="addr">5450 E High St Suite 109 · Phoenix, AZ 85054</div><div class="cta">Try demo →</div></a>
+    <a class="card" href="vien-nails-spa.html"><div class="num">07</div><div class="name">Vien Nails & Spa</div><div class="addr">3045 W Agua Fria Fwy · Phoenix, AZ 85027</div><div class="cta">Try demo →</div></a>
+    <a class="card" href="ev-nails-spa.html"><div class="num">08</div><div class="name">EV Nails & Spa</div><div class="addr">4727 E Bell Rd #43 · Phoenix, AZ 85032</div><div class="cta">Try demo →</div></a>
+    <a class="card" href="all-about-nails-spa.html"><div class="num">09</div><div class="name">All About Nails & Spa</div><div class="addr">20910 N Tatum Blvd · Phoenix, AZ 85050</div><div class="cta">Try demo →</div></a>
+    <a class="card" href="select-nails-phoenix.html"><div class="num">10</div><div class="name">Select Nails Phoenix</div><div class="addr">Phoenix, AZ</div><div class="cta">Try demo →</div></a>
+  </div>
+</div>
+<div class="footer">Built by Monarrez &nbsp;·&nbsp; Phoenix Digital Marketing &nbsp;·&nbsp; <a href="tel:6234994690">(623) 499-4690</a> &nbsp;·&nbsp; <a href="mailto:monarrezm735@gmail.com">monarrezm735@gmail.com</a></div>
+</body>
+</html>
